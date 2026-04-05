@@ -37,13 +37,16 @@ export default function ChatScreen() {
 
   const chatMut = useMutation({
     mutationFn: (text: string) => aiApi.chat(text),
-    onSuccess: (data, userText) => {
+    onSuccess: (data) => {
+      const aiNote = data.ai_processed
+        ? "I've structured your request:"
+        : "⚠️ AI unavailable — created from your message. Review before submitting:";
       setMessages((prev) => [
         ...prev,
         {
           id: ++_id,
           role: 'ai',
-          text: `I've structured your request:\n\n📌 **${data.title}**\n🏷 ${data.category} · ${data.priority}${data.location ? `\n📍 ${data.location}` : ''}\n\n${data.description}`,
+          text: `${aiNote}\n\n📌 ${data.title}\n🏷 ${data.category} · ${data.priority}${data.location ? `\n📍 ${data.location}` : ''}\n\n${data.description}`,
           structured: data,
         },
       ]);
@@ -52,7 +55,7 @@ export default function ChatScreen() {
     onError: () =>
       setMessages((prev) => [
         ...prev,
-        { id: ++_id, role: 'ai', text: 'Sorry, I had trouble processing that. Please try again.' },
+        { id: ++_id, role: 'ai', text: '❌ Could not reach the server. Check your connection and try again.' },
       ]),
   });
 

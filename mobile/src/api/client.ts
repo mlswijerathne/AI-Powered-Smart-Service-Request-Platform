@@ -40,6 +40,7 @@ export interface ChatResponse {
   category: string;
   priority: string;
   location: string | null;
+  ai_processed: boolean;
 }
 
 export interface DashboardStats {

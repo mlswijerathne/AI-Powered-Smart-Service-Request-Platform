@@ -30,6 +30,17 @@ async def chat(body: ChatRequest):
             category=result.get("category", "Other"),
             priority=result.get("priority", "MEDIUM"),
             location=result.get("location"),
+            ai_processed=True,
         )
-    except Exception as e:
-        raise HTTPException(status_code=502, detail=f"AI service error: {str(e)}")
+    except Exception:
+        # AI unavailable — return a plain request from the raw message
+        words = body.message.split()
+        title = " ".join(words[:8]) if len(words) > 8 else body.message
+        return ChatResponse(
+            title=title.capitalize(),
+            description=body.message,
+            category="Other",
+            priority="MEDIUM",
+            location=None,
+            ai_processed=False,
+        )

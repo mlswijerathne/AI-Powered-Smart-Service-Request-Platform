@@ -25,3 +25,4 @@ class ChatResponse(BaseModel):
     category: str
     priority: str
     location: Optional[str] = None
+    ai_processed: bool = True
