@@ -5,12 +5,15 @@ from contextlib import asynccontextmanager
 from app.config import settings
 from app.db.database import init_db
 from app.routers import requests, ai, dashboard, websocket
+from app.services.sla_scheduler import start_scheduler, stop_scheduler
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await init_db()
+    start_scheduler()
     yield
+    stop_scheduler()
 
 
 app = FastAPI(
